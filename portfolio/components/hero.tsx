@@ -153,11 +153,10 @@ export default function Hero() {
               >
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_36%,#ffbb8545,transparent_58%),linear-gradient(135deg,#1c213754,#10192e91)]" />
                 <Image
-                  src="/kabil.webp"
+                  src="/portrait_cutout.png"
                   alt="Kabil Shrestha"
                   fill
-                  sizes="(min-width: 1280px) 420px, (min-width: 1024px) 360px, (min-width: 768px) 280px, (min-width: 640px) 340px, 280px"
-                  quality={90}
+                  unoptimized
                   className="object-contain object-bottom drop-shadow-[0_12px_24px_rgba(6,9,29,0.3)]"
                   priority
                 />

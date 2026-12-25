@@ -71,11 +71,10 @@ export default function About() {
               src="/portrait.jpeg"
               alt="Kabil Shrestha"
               fill
-              sizes="(min-width: 1024px) 768px, 0px"
-              quality={90}
-              className="object-cover object-[46%_center] origin-[43%_bottom] scale-[1.34] brightness-105 saturate-[.85] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.30]"
+              unoptimized
+              className="object-cover object-[46%_center] origin-[43%_bottom] scale-[1.34] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.30]"
             />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_46%_27%,transparent_18%,#19183242_67%,#0b132b91)] pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
           </div>
         </div>
 
