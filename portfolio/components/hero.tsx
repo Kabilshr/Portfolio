@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Button from "./button";
 import gsap from "gsap";
+import { POINTER_MOTION } from "./sky-pointer";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -15,7 +16,8 @@ export default function Hero() {
   const cardInnerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
       // 1. Entry Reveal Animations
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
@@ -58,69 +60,44 @@ export default function Hero() {
           repeat: -1,
         }
       );
+    });
 
-      // 3. Mouse-move Parallax & 3D Tilt Effect
-      const handleMouseMove = (e: MouseEvent) => {
-        if (!cardWrapperRef.current || !cardInnerRef.current) return;
-        
-        const { clientX, clientY } = e;
-        const { innerWidth, innerHeight } = window;
+    // Keep tilt independent of the entry and floating transforms.
+    media.add(POINTER_MOTION, () => {
+      const hero = sectionRef.current;
+      const card = cardInnerRef.current;
+      if (!hero || !card) return;
 
-        // Calculate normalized offset from center (-0.5 to 0.5)
-        const xPercent = (clientX / innerWidth) - 0.5;
-        const yPercent = (clientY / innerHeight) - 0.5;
+      const options = { duration: 0.8, ease: "power2.out" };
+      const x = gsap.quickTo(card, "x", options);
+      const y = gsap.quickTo(card, "y", options);
+      const tiltX = gsap.quickTo(card, "rotationX", options);
+      const tiltY = gsap.quickTo(card, "rotationY", options);
 
-        // Parallax position offset (wrapper translation)
-        gsap.to(cardWrapperRef.current, {
-          x: xPercent * 5,
-          y: yPercent * 5,
-          duration: 0.8,
-          ease: "power2.out",
-        });
-
-        // 3D Tilt (inner card rotation)
-        gsap.to(cardInnerRef.current, {
-          rotationY: xPercent * 3,
-          rotationX: -yPercent * 3,
-          duration: 0.8,
-          ease: "power2.out",
-        });
-      };
-
-      const handleMouseLeave = () => {
-        if (!cardWrapperRef.current || !cardInnerRef.current) return;
-
-        // Reset positions
-        gsap.to(cardWrapperRef.current, {
-          x: 0,
-          y: 0,
-          duration: 1.2,
-          ease: "power3.out",
-        });
-
-        gsap.to(cardInnerRef.current, {
-          rotationY: 0,
-          rotationX: 0,
-          duration: 1.2,
-          ease: "power3.out",
-        });
-      };
-
-      // Desktop/Mouse only check
-      const mediaQuery = window.matchMedia("(hover: hover)");
-      if (mediaQuery.matches) {
-        window.addEventListener("mousemove", handleMouseMove);
-        // Track mouse leaving the section to snap elements back to center
-        sectionRef.current?.addEventListener("mouseleave", handleMouseLeave);
+      function pose(dx: number, dy: number) {
+        x(dx * 5);
+        y(dy * 5);
+        tiltX(-dy * 3);
+        tiltY(dx * 3);
       }
 
-      return () => {
-        window.removeEventListener("mousemove", handleMouseMove);
-        sectionRef.current?.removeEventListener("mouseleave", handleMouseLeave);
-      };
-    }, sectionRef);
+      function move(event: PointerEvent) {
+        if (event.pointerType !== "mouse") return;
+        pose(event.clientX / window.innerWidth - 0.5, event.clientY / window.innerHeight - 0.5);
+      }
 
-    return () => ctx.revert();
+      const reset = () => pose(0, 0);
+      hero.addEventListener("pointermove", move);
+      hero.addEventListener("pointerleave", reset);
+      window.addEventListener("blur", reset);
+      return () => {
+        hero.removeEventListener("pointermove", move);
+        hero.removeEventListener("pointerleave", reset);
+        window.removeEventListener("blur", reset);
+      };
+    });
+
+    return () => media.revert();
   }, []);
 
   return (

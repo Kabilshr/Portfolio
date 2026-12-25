@@ -35,8 +35,38 @@
 }
 
 .stars {
-  background: url(/stars.svg) repeat;
   mask-image: linear-gradient(black 45%, transparent 76%);
+}
+
+.stars-far, .stars-near {
+  position: absolute;
+  inset: -40px;
+}
+
+.stars-far {
+  background: url(/stars.svg) 0 0 / 430px auto repeat;
+}
+
+.stars-near {
+  background: url(/starlight.svg) repeat;
+}
+
+.clouds, .mist {
+  position: absolute;
+  inset: min(-3%, -26px) -64px auto;
+  min-width: 62rem;
+  height: 85%;
+  background: center / 100% 100% no-repeat;
+}
+
+.clouds {
+  background-image: url(/clouds.webp);
+  opacity: 0.54;
+}
+
+.mist {
+  background-image: url(/mist.webp);
+  opacity: 0.55;
 }
 
 /* The orbit dimensions define how far each disc travels, in viewport units. */
@@ -66,8 +96,7 @@
 
 .moon {
   width: clamp(3rem, 6vw, 6rem);
-  background: radial-gradient(circle at 37% 32%, white, #cdddff 75%);
-  box-shadow: 0 0 38px #bbd6ff70, 0 0 110px #7ba7ff66;
+  height: auto;
 }
 
 /* Extend each silhouette below the viewport for its entire upward travel. */
@@ -81,17 +110,29 @@
 }
 
 .sky .peaks {
-  background-image: url(/peaks.svg);
+  background-image: url(/himalaya.webp);
+}
+
+.sky .mountain-shadow {
+  background: linear-gradient(transparent 52%, #17295599 68%, #0f1e44cc);
+  opacity: 0;
 }
 
 .sky .hills {
   bottom: -8%;
-  background-image: url(/hills.svg);
+  background-image: url(/valley.webp);
 }
 
 .sky .foothills {
   bottom: -15%;
-  background-image: url(/foothills.svg);
+  background-image: url(/foothills.webp);
+}
+
+.valley-lights {
+  position: absolute;
+  inset: 0;
+  background: center / 100% 100% no-repeat url(/lights.webp);
+  opacity: 0;
 }
 
 .sky-shade {
@@ -123,11 +164,70 @@
     --sun-x: 87%;
   }
 
+  .sky :is(.peaks, .hills, .foothills) {
+    left: 64%;
+  }
+
   .sky-shade {
     background: linear-gradient(#08122e99, #080d25aa 70%, #06091d55);
   }
 
   .sky::after {
     background: linear-gradient(#10133355 42%, transparent 72%);
+  }
+}
+
+/* The system cursor remains visible and always receives normal hit testing. */
+.pointer-halo {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pointer-halo {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    pointer-events: none;
+    color: #ffe3b0;
+    opacity: 0;
+    transition: opacity 180ms;
+  }
+
+  .pointer-halo[data-visible] {
+    opacity: 1;
+  }
+
+  .pointer-halo::before, .pointer-halo::after {
+    content: "";
+    position: absolute;
+    translate: -50% -50%;
+    transition: scale 240ms, transform 240ms;
+  }
+
+  .pointer-halo::before {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    opacity: 0.62;
+    box-shadow: 0 0 16px -3px currentColor, inset 0 0 9px -4px currentColor;
+  }
+
+  .pointer-halo::after {
+    width: 8px;
+    height: 8px;
+    background: currentColor;
+    clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+    transform: translate(10px, -10px);
+  }
+
+  .pointer-halo[data-link]::before {
+    scale: 1.6;
+  }
+
+  .pointer-halo[data-link]::after {
+    transform: translate(0, -22px) rotate(90deg) scale(1.3);
   }
 }
