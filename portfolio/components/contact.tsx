@@ -141,9 +141,12 @@ export default function Contact() {
 
       </div>
 
-      <div className="mt-20 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium transition-colors text-muted opacity-30" style={{ borderColor: 'var(--card-border)' }}>
-        <p>© 2026 Kabil Shrestha. All rights reserved.</p>
-        <p>Built with Next.js & GSAP</p>
+      <div className="mt-20 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium text-muted sm:max-[84rem]:-translate-y-5" style={{ borderColor: 'var(--card-border)' }}>
+        <p className="opacity-50">© 2026 Kabil Shrestha. All rights reserved.</p>
+        <p>
+          <span className="opacity-50">Built with Next.js & GSAP · </span>
+          <a className="underline underline-offset-2" href="https://open-meteo.com/">Weather by Open-Meteo</a>
+        </p>
       </div>
     </section>
   );

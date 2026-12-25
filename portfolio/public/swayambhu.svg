@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100">
+  <defs>
+    <linearGradient id="dome">
+      <stop stop-color="#b7acd0"/>
+      <stop offset=".37" stop-color="#fffcef"/>
+      <stop offset=".65" stop-color="#fff3ca"/>
+      <stop offset="1" stop-color="#bea5b4"/>
+    </linearGradient>
+  </defs>
+  <!-- Prayer flags and the smaller shrines along the hilltop -->
+  <path d="M18 89Q100 68 150 7Q198 70 288 94M84 95Q137 55 150 7Q171 63 230 93"
+    fill="none" stroke="#ffc16d" stroke-width="2" stroke-dasharray="4 2"/>
+  <path fill="#72434a" d="M29 100V83H63V100M225 100V77H271V100"/>
+  <path fill="#ffc47d" d="M17 84L46 72L75 84ZM211 78L248 61L287 78ZM225 64L248 50L271 64Z"/>
+  <path fill="#ffe7b3" d="M30 88H60V94H30ZM225 83H270V91H225Z"/>
+  <path fill="url(#dome)" d="M96 96Q103 56 150 56Q198 56 204 96Z"/>
+  <path stroke="#ffb947" stroke-width="5" d="M95 92H205"/>
+  <path fill="#fff8de" d="M85 95H215V100H85Z"/>
+  <path fill="#fff0a0" d="M136 58V42H164V58Z"/>
+  <path stroke="#4d3541" stroke-width="3" d="M138 49L143 51L148 49M152 49L157 51L162 49"/>
+  <path fill="#ffc355" d="M131 44L150 9L169 44Z"/>
+  <path stroke="#fff5ad" stroke-width="3" d="M135 40H165M138 34H162M142 28H158M144 22H156"/>
+  <path fill="#ffe996" d="M137 13L150 4L163 13L150 17Z"/>
+  <circle cx="150" cy="4" r="4" fill="#fffcce"/>
+</svg>

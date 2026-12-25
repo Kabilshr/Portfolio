@@ -1,13 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="811" height="529" viewBox="0 0 811 529">
-  <defs>
-    <g id="spark">
-      <circle r="6" fill="#93c5ff" opacity=".1"/>
-      <path d="M0 -5 Q.5 -.6 4 0 Q.5 .6 0 5 Q-.5 .6 -4 0 Q-.5 -.6 0 -5" fill="#fffdee"/>
-    </g>
-  </defs>
-  <use href="#spark" x="172" y="99"/>
-  <use href="#spark" x="516" y="368"/>
-  <use href="#spark" x="733" y="181"/>
+  <g fill="#fffdee">
+    <circle cx="172" cy="99" r="1.25"/>
+    <circle cx="516" cy="368" r="1"/>
+    <circle cx="733" cy="181" r="1.4"/>
+  </g>
   <path fill="none" stroke="#ffedcd" stroke-linecap="round" stroke-width="2.5" d="M76 284h0M261 465h0M420 57h0M583 218h0M691 512h0M719 232h0M347 247h0M176 369h0"/>
   <path fill="none" stroke="#eff7ff" stroke-linecap="round" stroke-width="2" d="M71 25h0M99 407h0M228 156h0M186 243h0M243 34h0M315 240h0M392 311h0M386 362h0M361 134h0M403 493h0M582 416h0M545 238h0M602 82h0M794 25h0M692 269h0M705 412h0M779 389h0"/>
 </svg>

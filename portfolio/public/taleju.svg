@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <defs>
+    <linearGradient id="roof" x2="0" y2="1">
+      <stop stop-color="#945138"/>
+      <stop offset=".5" stop-color="#533340"/>
+      <stop offset="1" stop-color="#2b2136"/>
+    </linearGradient>
+    <g id="tier">
+      <path fill="#d8682d" d="M-31 2H31V26H-31Z"/>
+      <path fill="#ffba54" d="M-30 6H30V22H-30Z"/>
+      <path stroke="#792c25" stroke-width="4" d="M-23 6V22M-9 6V22M8 6V22M22 6V22"/>
+      <path fill="url(#roof)" stroke="#ffda85" stroke-width="3" stroke-linejoin="round"
+        d="M-50 0Q-23 0-17-15H17Q24 0 50 0L44 6H-44Z"/>
+    </g>
+  </defs>
+  <path fill="#aa5030" d="M18 100L34 82H126L144 100Z"/>
+  <path stroke="#ffd582" stroke-width="3" d="M16 98H144M26 91H134M32 84H128"/>
+  <use href="#tier" transform="translate(80 60) scale(.93)"/>
+  <use href="#tier" transform="translate(80 40) scale(.69)"/>
+  <use href="#tier" transform="translate(80 24) scale(.48)"/>
+  <path fill="#fff1a4" d="M73 16L80 0L87 16ZM65 18L68 9L71 18ZM89 18L92 9L95 18Z"/>
+  <path fill="#ffb653" d="M0 89L15 76L30 89ZM130 89L145 76L160 89Z"/>
+</svg>
