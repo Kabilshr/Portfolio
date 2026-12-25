@@ -93,7 +93,7 @@ export default function Contact() {
     <section 
       id="contact" 
       ref={sectionRef}
-      className="relative w-full py-40 pb-20 px-6 sm:px-12 lg:px-24 bg-transparent font-sans overflow-hidden"
+      className="relative w-full pt-40 pb-12 px-6 sm:px-12 lg:px-24 bg-transparent font-sans overflow-hidden"
     >
       <div className="max-w-7xl mx-auto flex flex-col items-center text-center space-y-16">
         
@@ -106,7 +106,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="relative w-full max-w-2xl mx-auto pt-10 pb-10 flex flex-col sm:flex-row justify-center items-center gap-12 sm:gap-24">
+        <div className="relative w-full max-w-2xl mx-auto pt-10 pb-6 md:pb-10 flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-24">
           
           <div className="absolute hidden sm:block inset-0 pointer-events-none z-0">
              <div className="absolute top-1/2 left-[20%] right-[20%] h-px transition-colors -translate-y-1/2" style={{ backgroundColor: 'var(--card-border)' }} />
@@ -142,13 +142,20 @@ export default function Contact() {
 
       </div>
 
-      <div className="mt-20 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium text-muted" style={{ borderColor: 'var(--card-border)' }}>
-        <p className="opacity-50">© 2026 Kabil Shrestha. All rights reserved.</p>
-        <p>
-          <span className="opacity-50">Built with Next.js & GSAP · </span>
-          <a className="underline underline-offset-2" href="https://open-meteo.com/">Weather by Open-Meteo</a>
+      <footer className="md:mt-20 border-t pt-4 md:pt-5 text-center text-[11px] sm:text-xs text-muted" style={{ borderColor: 'var(--card-border)' }}>
+        <p className="text-balance leading-5">
+          <span className="motion-reduce:hidden">Scroll from dawn to night over Kathmandu’s skyline.</span>
+          <span className="motion-safe:hidden">A view of Kathmandu’s skyline from the hills.</span>{" "}
+          <span className="block sm:inline">Clouds and rain reflect the city’s current weather.</span>
         </p>
-      </div>
+        <div className="mt-3 md:mt-4 flex flex-col items-center justify-between gap-2 font-medium sm:flex-row">
+          <p className="opacity-70">© 2026 Kabil Shrestha. All rights reserved.</p>
+          <p>
+            <span className="opacity-70">Built with Next.js & GSAP · </span>
+            <a className="underline underline-offset-2" href="https://open-meteo.com/">Weather by Open-Meteo</a>
+          </p>
+        </div>
+      </footer>
     </section>
   );
 }

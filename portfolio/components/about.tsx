@@ -51,16 +51,16 @@ export default function About() {
     <section 
       id="about" 
       ref={sectionRef}
-      className="relative w-full py-32 px-6 sm:px-12 lg:px-24 bg-transparent font-sans overflow-hidden"
+      className="relative w-full py-32 px-6 sm:px-12 lg:px-16 xl:px-24 bg-transparent font-sans overflow-hidden"
     >
       {/* Atmosphere elements managed by Controller now */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-stretch">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] xl:grid-cols-2 gap-12 xl:gap-24">
         
         {/* Left Column: Portrait Card - Hidden on Mobile */}
-        <div className="hidden lg:flex lg:col-span-6 justify-center lg:justify-start">
+        <div className="hidden lg:flex items-start justify-center pt-24">
           <div 
             ref={portraitRef}
-            className="relative w-full min-h-[500px] lg:h-full rounded-3xl overflow-hidden border transition-colors group"
+            className="relative w-[90%] max-w-[min(25rem,50svh)] aspect-[3/4] rounded-3xl overflow-hidden border transition-colors group"
             style={{ borderColor: 'var(--card-border)' }}
           >
             {/* Glass Border Highlight */}
@@ -79,7 +79,7 @@ export default function About() {
         </div>
 
         {/* Right Column: Content Area */}
-        <div className="col-span-1 lg:col-span-6 flex flex-col justify-center space-y-8 text-left">
+        <div className="flex flex-col justify-center space-y-8 text-left">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.3em] transition-colors text-accent">
               Behind the Code

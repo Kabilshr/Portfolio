@@ -17,6 +17,10 @@ const robotoMono = Roboto_Mono({
 export const metadata: Metadata = {
   title: "Kabil Shrestha | AI Student & Full-Stack Developer",
   description: "Portfolio of Kabil Shrestha - AI Student, Full-Stack Developer, and Tech Community Lead.",
+  icons: {
+    icon: { url: "/logo.svg", sizes: "any", type: "image/svg+xml" },
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+  },
 };
 
 export default function RootLayout({
