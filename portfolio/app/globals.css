@@ -131,7 +131,7 @@ body {
   }
 
   #contact {
-    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    padding-bottom: max(30svh, 6.5rem + env(safe-area-inset-bottom));
   }
 }
 
