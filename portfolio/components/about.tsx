@@ -66,15 +66,16 @@ export default function About() {
             {/* Glass Border Highlight */}
             <div className="absolute inset-0 border border-white/5 rounded-3xl pointer-events-none z-20" />
             
+            {/* Keep the original photo framed below the overhead light. */}
             <Image
-              src="/portrait.jpeg" 
+              src="/portrait.jpeg"
               alt="Kabil Shrestha"
               fill
-              className="object-cover object-center transition-all duration-700 scale-105 group-hover:scale-100"
+              sizes="(min-width: 1024px) 768px, 0px"
+              quality={90}
+              className="object-cover object-[46%_center] origin-[43%_bottom] scale-[1.34] brightness-105 saturate-[.85] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.30]"
             />
-            
-            {/* Theme-responsive Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60 pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_46%_27%,transparent_18%,#19183242_67%,#0b132b91)] pointer-events-none" />
           </div>
         </div>
 

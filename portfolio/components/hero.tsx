@@ -151,19 +151,14 @@ export default function Hero() {
                 ref={cardInnerRef} 
                 className="relative w-full h-full rounded-[32px] card overflow-hidden shadow-2xl transition-shadow duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] flex items-end justify-center"
               >
-                {/* Subtle gradient pattern / texture inside the card background */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 opacity-70" />
-                {/* Glowing accent circle inside the card */}
-                <div className="absolute top-[40%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-                {/* Inner decorative border line */}
-                <div className="absolute inset-[8px] rounded-[24px] border border-dashed border-white/10 pointer-events-none" />
-
-                {/* Portrait Cutout Image placed inside the card container */}
-                <Image 
-                  src="/portrait_cutout.png"
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_36%,#ffbb8545,transparent_58%),linear-gradient(135deg,#1c213754,#10192e91)]" />
+                <Image
+                  src="/kabil.webp"
                   alt="Kabil Shrestha"
                   fill
-                  className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)] z-10"
+                  sizes="(min-width: 1280px) 420px, (min-width: 1024px) 360px, (min-width: 768px) 280px, (min-width: 640px) 340px, 280px"
+                  quality={90}
+                  className="object-contain object-bottom drop-shadow-[0_12px_24px_rgba(6,9,29,0.3)]"
                   priority
                 />
               </div>
