@@ -36,8 +36,9 @@ const contactLinks: ContactNode[] = [
     label: "GitHub",
     href: "https://github.com/Kabilshr",
     icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 4.288 9.638 9.788 11.174.6.101.82-.258.82-.577 0-.285-.021-1.04-.032-2.042-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .322.218.694.825.576 5.5-1.54 9.782-5.872 9.782-11.174 0-6.627-5.373-12-12-12z" />
+      // GitHub Octicons, see /octicons-license.txt
+      <svg aria-hidden="true" className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" />
       </svg>
     ),
   },
@@ -141,9 +142,12 @@ export default function Contact() {
 
       </div>
 
-      <div className="mt-20 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium transition-colors text-muted opacity-30" style={{ borderColor: 'var(--card-border)' }}>
-        <p>© 2026 Kabil Shrestha. All rights reserved.</p>
-        <p>Built with Next.js & GSAP</p>
+      <div className="mt-20 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium text-muted" style={{ borderColor: 'var(--card-border)' }}>
+        <p className="opacity-50">© 2026 Kabil Shrestha. All rights reserved.</p>
+        <p>
+          <span className="opacity-50">Built with Next.js & GSAP · </span>
+          <a className="underline underline-offset-2" href="https://open-meteo.com/">Weather by Open-Meteo</a>
+        </p>
       </div>
     </section>
   );
