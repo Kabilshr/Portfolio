@@ -18,7 +18,7 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    title: "Contractual Project Manager & Full-Stack Developer",
+    title: "Product and Engineering Lead",
     organization: "NepGate",
     dates: "Aug 2025 – Present",
     description: "Leading the planning and development of NepGate, a freelance marketplace platform for Nepal. Responsible for project coordination, product direction, and full-stack implementation.",

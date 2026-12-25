@@ -1,0 +1,133 @@
+.sky {
+  --sun-x: 54%;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 36% at var(--sun-x) 76%, #ffde98, #ff986580 46%, transparent 100%),
+    linear-gradient(#141d45, #474777 35%, #b76e87 61%, #ffac72 78%);
+}
+
+.sky > div {
+  position: absolute;
+  inset: 0;
+}
+
+.daylight, .golden, .sunset, .night, .stars, .sky-shade {
+  opacity: 0;
+}
+
+.daylight {
+  background: linear-gradient(#193760, #467eac 50%, #b6dbed 78%);
+}
+
+.golden {
+  background: linear-gradient(#39345f, #ab6172 48%, #ffb257 77%);
+}
+
+.sunset {
+  background: linear-gradient(#151944, #5a4185 42%, #ea7766 74%);
+}
+
+.night {
+  background: linear-gradient(#03091c, #16234a 55%, #484376 78%);
+}
+
+.stars {
+  background: url(/stars.svg) repeat;
+  mask-image: linear-gradient(black 45%, transparent 76%);
+}
+
+/* The orbit dimensions define how far each disc travels, in viewport units. */
+.sky .sun-orbit {
+  inset: 67% auto auto var(--sun-x);
+  width: calc(90% - var(--sun-x));
+  height: 100%;
+}
+
+.sky .moon-orbit {
+  inset: 83% auto auto 87%;
+  height: 100%;
+  opacity: 0;
+}
+
+.sun, .moon {
+  translate: -50% -50%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.sun {
+  width: clamp(4rem, 8vw, 8.5rem);
+  background: linear-gradient(#fffde3, #ffda89);
+  box-shadow: 0 0 30px #ffe087aa, 0 0 95px 20px #ffad5180, 0 0 190px 50px #ffba5a55;
+}
+
+.moon {
+  width: clamp(3rem, 6vw, 6rem);
+  background: radial-gradient(circle at 37% 32%, white, #cdddff 75%);
+  box-shadow: 0 0 38px #bbd6ff70, 0 0 110px #7ba7ff66;
+}
+
+/* Extend each silhouette below the viewport for its entire upward travel. */
+.sky :is(.peaks, .hills, .foothills) {
+  inset: auto auto 0 50%;
+  translate: -50% 0;
+  min-width: 54rem;
+  width: 100%;
+  height: 38%;
+  background: center top / 100% 100% no-repeat;
+}
+
+.sky .peaks {
+  background-image: url(/peaks.svg);
+}
+
+.sky .hills {
+  bottom: -8%;
+  background-image: url(/hills.svg);
+}
+
+.sky .foothills {
+  bottom: -15%;
+  background-image: url(/foothills.svg);
+}
+
+.sky-shade {
+  background: linear-gradient(#08122e52, #080d25a8 70%, #06091d55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-shade {
+    opacity: 0.85;
+  }
+}
+
+/* Keep the warm horizon clear of the intro text. */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 54% at 9% 55%, #101333bb, transparent 75%);
+}
+
+@media (min-width: 40rem) and (max-height: 32rem) {
+  .sky::after {
+    background: linear-gradient(90deg, #101333aa 32%, transparent 60%);
+  }
+}
+
+@media (width < 40rem) {
+  .sky {
+    --sun-x: 87%;
+  }
+
+  .sky-shade {
+    background: linear-gradient(#08122e99, #080d25aa 70%, #06091d55);
+  }
+
+  .sky::after {
+    background: linear-gradient(#10133355 42%, transparent 72%);
+  }
+}
