@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -43,6 +43,65 @@ const contactLinks: ContactNode[] = [
     ),
   },
 ];
+
+function SkylineInfo() {
+  const container = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<"hover" | "pinned" | null>(null);
+  const open = mode !== null;
+
+  useEffect(() => {
+    if (!open) return;
+
+    function dismissOutside(event: Event) {
+      if (!container.current?.contains(event.target as Node)) setMode(null);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMode(null);
+    }
+
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={container}
+      onPointerEnter={event => {
+        if (event.pointerType === "mouse") setMode(current => current ?? "hover");
+      }}
+      onPointerLeave={() => setMode(current => current === "hover" ? null : current)}
+    >
+      <button
+        type="button"
+        aria-label="About Kathmandu’s skyline and weather"
+        aria-expanded={open}
+        aria-controls="skyline-info"
+        aria-describedby={open ? "skyline-info" : undefined}
+        onClick={() => setMode(mode === "pinned" ? null : "pinned")}
+        className="-my-2 -mr-2.5 grid size-10 cursor-pointer place-items-center rounded-full text-white/65 transition-colors hover:text-amber-100 focus-visible:outline-2 focus-visible:outline-amber-100 aria-expanded:text-amber-100"
+      >
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+          <circle cx="12" cy="12" r="9.5" />
+          <circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none" />
+          <path d="M12 11.5v5" />
+        </svg>
+      </button>
+      <div id="skyline-info" hidden={!open} className="absolute right-0 bottom-full z-20 w-72 max-w-full pb-2">
+        <p className="rounded-2xl border border-white/15 bg-[#101832]/95 px-4 py-3 text-left text-[13px] leading-5 font-normal text-white/90 shadow-xl backdrop-blur-md">
+          <span className="motion-reduce:hidden">Scroll from dawn to night over Kathmandu’s skyline.</span>
+          <span className="motion-safe:hidden">A view of Kathmandu’s skyline from the hills.</span>{" "}
+          Clouds and rain reflect the city’s current weather.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -142,18 +201,14 @@ export default function Contact() {
 
       </div>
 
-      <footer className="md:mt-20 border-t pt-4 md:pt-5 text-center text-[11px] sm:text-xs text-muted" style={{ borderColor: 'var(--card-border)' }}>
-        <p className="text-balance leading-5">
-          <span className="motion-reduce:hidden">Scroll from dawn to night over Kathmandu’s skyline.</span>
-          <span className="motion-safe:hidden">A view of Kathmandu’s skyline from the hills.</span>{" "}
-          <span className="block sm:inline">Clouds and rain reflect the city’s current weather.</span>
-        </p>
-        <div className="mt-3 md:mt-4 flex flex-col items-center justify-between gap-2 font-medium sm:flex-row">
-          <p className="opacity-70">© 2026 Kabil Shrestha. All rights reserved.</p>
+      <footer className="max-[22rem]:-mx-2 md:mt-20 flex flex-col items-center justify-between gap-2 md:flex-row border-t pt-4 md:pt-5 text-center text-[11px] sm:text-xs font-medium text-muted" style={{ borderColor: 'var(--card-border)' }}>
+        <p className="opacity-70">© 2026 Kabil Shrestha. All rights reserved.</p>
+        <div className="relative flex max-w-full items-center">
           <p>
             <span className="opacity-70">Built with Next.js & GSAP · </span>
-            <a className="underline underline-offset-2" href="https://open-meteo.com/">Weather by Open-Meteo</a>
+            <a className="whitespace-nowrap underline underline-offset-2" href="https://open-meteo.com/">Weather by Open-Meteo</a>
           </p>
+          <SkylineInfo />
         </div>
       </footer>
     </section>
