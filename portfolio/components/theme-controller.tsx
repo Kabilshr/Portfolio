@@ -39,13 +39,18 @@ export default function ThemeController() {
         .to(".night, .mountain-shadow", { opacity: 1, duration: 0.22 }, 0.78)
         .to(".overcast", { backgroundColor: "#101831", duration: 0.26 }, 0.74)
         .to(".cloud-bank", { opacity: 0.42, duration: 0.28 }, 0.67)
-        .to(".stars, .valley-lights", { opacity: 1, duration: 0.23 }, 0.73)
-        .set(".fireflies", { display: "block" }, 0.81)
-        .to(".fireflies", { opacity: 1, duration: 0.16 }, 0.81)
+        .to(".stars", { opacity: 1, duration: 0.23 }, 0.73)
+        .to(".valley", { opacity: 1, duration: 0.16 }, 0.14)
+        .to(".valley-day", { opacity: 0, duration: 0.23 }, 0.62)
+        .to(".valley-lights", { opacity: 1, duration: 0.23 }, 0.62)
+        .set(".fireflies", { display: "block" }, 0.7)
+        .to(".fireflies", { opacity: 1, duration: 0.19 }, 0.7)
+        .fromTo(".fireflies", { yPercent: 28 }, { yPercent: 0, duration: 0.3 }, 0.7)
         .to(".peaks", { yPercent: -8, duration: 1 }, 0)
         .to(".hills", { yPercent: -20, duration: 1 }, 0)
         .to(".foothills", { yPercent: -38, duration: 1 }, 0)
-        .to(".valley-lights", { yPercent: -55, duration: 1 }, 0)
+        .to(".valley", { yPercent: -55, duration: 1 }, 0)
+        .to(".intro-shade", { opacity: 0, duration: 0.12 }, 0.04)
         .to(".sky-shade", { opacity: 1, duration: 0.16 }, 0)
         .to(".sky-shade", { opacity: 0.35, duration: 0.22 }, 0.78);
 
@@ -86,7 +91,9 @@ export default function ThemeController() {
       <div className="mountain-shadow" />
       <div className="nearby">
         <div className="foothills" />
-        <div className="valley-lights">
+        <div className="valley">
+          <div className="valley-day" />
+          <div className="valley-lights" />
           <div className="dharahara" />
           <div className="taleju" />
           <div className="swayambhu" />
@@ -94,6 +101,7 @@ export default function ThemeController() {
       </div>
       <div className="rain" />
       <div className="sky-shade" />
+      <div className="intro-shade" />
       <div className="fireflies">
         {Array.from({ length: 6 }, (_, i) => <span key={i} />)}
       </div>

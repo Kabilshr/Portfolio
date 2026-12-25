@@ -98,8 +98,8 @@
 }
 
 .sun {
-  background: linear-gradient(#fffde3, #ffda89);
-  box-shadow: 0 0 30px #ffe087aa, 0 0 95px 20px #ffad5180, 0 0 190px 50px #ffba5a55;
+  background: linear-gradient(#fffde3, #ffc354);
+  box-shadow: 0 0 10px #ffe697, 0 0 52px 9px #ffab38ae, 0 0 135px 30px #ff99394a;
 }
 
 .moon {
@@ -142,19 +142,29 @@
   }
 }
 
-.sky .valley-lights {
+.sky .valley {
   /* This layer travels 55% of its height, matching the foreground hills. */
   inset: auto 0 -14.3%;
   height: 26%;
-  background: center top / 100% 100% no-repeat url(/kathmandu.webp);
   opacity: 0;
   --temple-height: clamp(8px, 1.14vw, 2.2vh);
+}
+
+.valley-day, .valley-lights {
+  position: absolute;
+  inset: 0;
+  background: center top / 100% 100% no-repeat url(/kathmandu-day.webp);
+}
+
+.valley-lights {
+  background-image: url(/kathmandu.webp);
+  opacity: 0;
 }
 
 /* South from the northern rim (27.790, 85.300). For an 18.5° field of view,
    x = 50% + 50% × tan(bearing - 180°) / tan(9.25°). The bases follow the
    1440 × 234 panorama. Heights scale with apparent size, with a phone minimum. */
-.valley-lights > * {
+.dharahara, .taleju, .swayambhu {
   position: absolute;
   translate: -50% -100%;
   background: center bottom / contain no-repeat;
@@ -193,7 +203,7 @@
   display: none;
 }
 
-.sky[data-rain] :is(.clouds, .mist, .peaks) {
+.sky[data-rain] :is(.clouds, .mist, .peaks, .valley-day) {
   filter: saturate(0.4) brightness(0.74);
 }
 
@@ -224,7 +234,7 @@
 .sky .fireflies {
   display: none;
   inset: auto 0 0;
-  height: 22%;
+  height: 35%;
   opacity: 0;
 }
 
@@ -261,7 +271,7 @@
 }
 
 .sky-shade {
-  background: linear-gradient(#08122e52, #080d25a8 70%, #06091d55);
+  background: linear-gradient(#08122e14, #080d2570 48%, #080d25a8 70%, #06091d70 88%, #06091d55);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -271,15 +281,12 @@
 }
 
 /* Keep the warm horizon clear of the intro text. */
-.sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.intro-shade {
   background: radial-gradient(ellipse 49% 45% at 25% 48%, #101333b0, transparent 75%);
 }
 
 @media (min-width: 40rem) and (max-height: 32rem) {
-  .sky::after {
+  .intro-shade {
     background: linear-gradient(90deg, #101333aa 32%, transparent 60%);
   }
 }
@@ -297,11 +304,7 @@
     bottom: -10%;
   }
 
-  .sky-shade {
-    background: linear-gradient(#08122e99, #080d25aa 70%, #06091d55);
-  }
-
-  .sky::after {
+  .intro-shade {
     background: linear-gradient(#10133355 42%, transparent 72%);
   }
 }
