@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 100">
+  <defs>
+    <linearGradient id="stone">
+      <stop stop-color="#877e9f"/>
+      <stop offset=".35" stop-color="#fff6df"/>
+      <stop offset=".62" stop-color="#ffebbe"/>
+      <stop offset="1" stop-color="#958398"/>
+    </linearGradient>
+  </defs>
+  <path stroke="#ffdc88" stroke-width="1.8" d="M25 12V0"/>
+  <path fill="url(#stone)" d="M18 18Q18 11 25 8Q32 11 32 18ZM20 24H30L33 97H17Z"/>
+  <path fill="#ffdc81" d="M15 17H35V24L30 27H20L15 24Z"/>
+  <path stroke="#543b4b" stroke-width="4" stroke-dasharray="1.5 2" d="M16 20H34"/>
+  <path stroke="#836976" stroke-width="1.2" d="M19 34H31M19 42H31M19 50H31M18 58H32M18 66H32M18 74H32M17 82H33M17 90H33"/>
+  <path stroke="#805142" stroke-width="2" stroke-dasharray="2 6" d="M24 29V88"/>
+  <path fill="url(#stone)" d="M14 94H36V97H40V100H10V97H14Z"/>
+</svg>

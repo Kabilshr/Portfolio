@@ -1,15 +1,16 @@
 .sky {
-  --sun-x: 54%;
+  --cover: 0.35;
+  --rain: 0;
   position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 52% 36% at var(--sun-x) 76%, #ffde98, #ff986580 46%, transparent 100%),
+    radial-gradient(ellipse 52% 36% at 8% 76%, #ffde98, #ff986580 46%, transparent 100%),
     linear-gradient(#141d45, #474777 35%, #b76e87 61%, #ffac72 78%);
 }
 
-.sky > div {
+.sky > div, .nearby > div {
   position: absolute;
   inset: 0;
 }
@@ -35,39 +36,74 @@
 }
 
 .stars {
-  background: url(/stars.svg) repeat;
   mask-image: linear-gradient(black 45%, transparent 76%);
 }
 
-/* The orbit dimensions define how far each disc travels, in viewport units. */
-.sky .sun-orbit {
-  inset: 67% auto auto var(--sun-x);
-  width: calc(90% - var(--sun-x));
-  height: 100%;
+.stars-far, .stars-near {
+  position: absolute;
+  inset: -3px;
+}
+
+.stars-far {
+  background: url(/stars.svg) 0 0 / 430px auto repeat;
+}
+
+.stars-near {
+  background: url(/starlight.svg) repeat;
+}
+
+.clouds, .mist {
+  position: absolute;
+  inset: min(-3%, -26px) -64px auto;
+  min-width: 62rem;
+  height: 85%;
+  background: center / 100% 100% no-repeat;
+}
+
+.clouds {
+  background-image: url(/clouds.webp);
+  opacity: calc(0.22 + 0.72 * var(--cover));
+}
+
+.mist {
+  background-image: url(/mist.webp);
+  opacity: calc(0.19 + 0.74 * var(--cover));
+}
+
+.overcast {
+  background-color: #354661;
+  opacity: calc(var(--cover) * var(--cover) * 0.96);
+}
+
+.sky[data-fog] .hills, .sky[data-fog] .peaks {
+  opacity: 0.38;
+}
+
+.sky .sun-orbit, .sky .moon-orbit {
+  inset: 0 auto auto 0;
+  width: clamp(2.75rem, 5.25vw, 4.5rem);
+  transform: translate(calc(50% + 6px), 69vh);
 }
 
 .sky .moon-orbit {
-  inset: 83% auto auto 87%;
-  height: 100%;
+  width: clamp(2.5rem, 5vw, 5rem);
   opacity: 0;
 }
 
 .sun, .moon {
+  width: 100%;
   translate: -50% -50%;
   border-radius: 50%;
   aspect-ratio: 1;
 }
 
 .sun {
-  width: clamp(4rem, 8vw, 8.5rem);
-  background: linear-gradient(#fffde3, #ffda89);
-  box-shadow: 0 0 30px #ffe087aa, 0 0 95px 20px #ffad5180, 0 0 190px 50px #ffba5a55;
+  background: linear-gradient(#fffde3, #ffc354);
+  box-shadow: 0 0 10px #ffe697, 0 0 52px 9px #ffab38ae, 0 0 135px 30px #ff99394a;
 }
 
 .moon {
-  width: clamp(3rem, 6vw, 6rem);
-  background: radial-gradient(circle at 37% 32%, white, #cdddff 75%);
-  box-shadow: 0 0 38px #bbd6ff70, 0 0 110px #7ba7ff66;
+  height: auto;
 }
 
 /* Extend each silhouette below the viewport for its entire upward travel. */
@@ -81,21 +117,161 @@
 }
 
 .sky .peaks {
-  background-image: url(/peaks.svg);
+  height: 35.5%;
+  background-image: url(/himalaya.webp);
+}
+
+.sky .mountain-shadow {
+  background: linear-gradient(transparent 52%, #17295599 68%, #0f1e44cc);
+  opacity: 0;
 }
 
 .sky .hills {
-  bottom: -8%;
-  background-image: url(/hills.svg);
+  bottom: -9.25%;
+  background-image: url(/valley.webp);
 }
 
 .sky .foothills {
   bottom: -15%;
-  background-image: url(/foothills.svg);
+  background-image: url(/foothills.webp);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sky .nearby {
+    inset: 0 -7px -4px;
+  }
+}
+
+.sky .valley {
+  /* This layer travels 55% of its height, matching the foreground hills. */
+  inset: auto 0 -14.3%;
+  height: 26%;
+  opacity: 0;
+  --temple-height: clamp(8px, 1.14vw, 2.2vh);
+}
+
+.valley-day, .valley-lights {
+  position: absolute;
+  inset: 0;
+  background: center top / 100% 100% no-repeat url(/kathmandu-day.webp);
+}
+
+.valley-lights {
+  background-image: url(/kathmandu.webp);
+  opacity: 0;
+}
+
+/* South from the northern rim (27.790, 85.300). For an 18.5° field of view,
+   x = 50% + 50% × tan(bearing - 180°) / tan(9.25°). The bases follow the
+   1440 × 234 panorama. Heights scale with apparent size, with a phone minimum. */
+.dharahara, .taleju, .swayambhu {
+  position: absolute;
+  translate: -50% -100%;
+  background: center bottom / contain no-repeat;
+}
+
+.swayambhu {
+  left: 86.41%;
+  top: 7.07%;
+  height: calc(var(--temple-height) * 1.04);
+  aspect-ratio: 3;
+  background-image: url(/swayambhu.svg);
+}
+
+.taleju {
+  left: 24.31%;
+  top: 17.4%;
+  height: var(--temple-height);
+  aspect-ratio: 1.6;
+  background-image: url(/taleju.svg);
+}
+
+.dharahara {
+  left: 13.61%;
+  top: 18.25%;
+  height: calc(var(--temple-height) * 1.96);
+  aspect-ratio: 0.5;
+  background-image: url(/dharahara.svg);
+}
+
+.sky .rain {
+  inset: -32px;
+  opacity: calc(var(--rain) * 0.85);
+}
+
+.sky[data-rain] .fireflies span {
+  display: none;
+}
+
+.sky[data-rain] :is(.clouds, .mist, .peaks, .valley-day) {
+  filter: saturate(0.4) brightness(0.74);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clouds, .mist, .overcast, .rain {
+    transition: opacity 1.8s;
+  }
+
+  .sky[data-rain] .rain::before, .sky[data-rain] .rain::after {
+    content: "";
+    position: absolute;
+    inset: -192px 0 0;
+    background: url(/rain.svg) repeat;
+    animation: rainfall 0.95s linear infinite;
+  }
+
+  .sky[data-rain] .rain::after {
+    background-position: 127px 86px;
+    animation-duration: 0.58s;
+    opacity: var(--rain);
+  }
+}
+
+@keyframes rainfall {
+  to { transform: translateY(192px); }
+}
+
+.sky .fireflies {
+  display: none;
+  inset: auto 0 0;
+  height: 35%;
+  opacity: 0;
+}
+
+.fireflies span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffffba;
+  box-shadow: 0 0 4px 1px #ebff78, 0 0 12px 4px #e1f95480;
+  animation: drift 11s ease-in-out infinite alternate, glow 4.7s ease-in-out infinite;
+}
+
+.fireflies span:nth-child(1) { left: 5%; top: 58%; animation-delay: -2s, -3s; }
+.fireflies span:nth-child(2) { left: 19%; top: 13%; animation-delay: -15s, -1s; }
+.fireflies span:nth-child(3) { left: 29%; top: 49%; animation-delay: -8s, -2s; }
+.fireflies span:nth-child(4) { left: 63%; top: 24%; animation-delay: -20s, -4s; }
+.fireflies span:nth-child(5) { left: 84%; top: 48%; animation-delay: -5s, -1.8s; }
+.fireflies span:nth-child(6) { left: 93%; top: 21%; animation-delay: -11s, -0.4s; }
+.fireflies span:nth-child(even) { animation-duration: 8.5s, 5.9s; }
+
+@keyframes drift {
+  0% { transform: translate(-1vw, 1vh); }
+  32% { transform: translate(1vw, -1.5vh); }
+  65% { transform: translate(2.3vw, -0.7vh); }
+  100% { transform: translate(1.6vw, -3.2vh); }
+}
+
+@keyframes glow {
+  0%, 57%, 100% { opacity: 0; }
+  18% { opacity: 0.95; }
+  33% { opacity: 0.28; }
+  40% { opacity: 0.57; }
 }
 
 .sky-shade {
-  background: linear-gradient(#08122e52, #080d25a8 70%, #06091d55);
+  background: linear-gradient(#08122e14, #080d2570 48%, #080d25a8 70%, #06091d70 88%, #06091d55);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,29 +281,30 @@
 }
 
 /* Keep the warm horizon clear of the intro text. */
-.sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 54% at 9% 55%, #101333bb, transparent 75%);
+.intro-shade {
+  background: radial-gradient(ellipse 49% 45% at 25% 48%, #101333b0, transparent 75%);
 }
 
 @media (min-width: 40rem) and (max-height: 32rem) {
-  .sky::after {
+  .intro-shade {
     background: linear-gradient(90deg, #101333aa 32%, transparent 60%);
   }
 }
 
 @media (width < 40rem) {
-  .sky {
-    --sun-x: 87%;
+  .sky :is(.peaks, .hills, .foothills) {
+    left: 64%;
   }
 
-  .sky-shade {
-    background: linear-gradient(#08122e99, #080d25aa 70%, #06091d55);
+  .sky .peaks {
+    height: 34%;
   }
 
-  .sky::after {
+  .sky .hills {
+    bottom: -10%;
+  }
+
+  .intro-shade {
     background: linear-gradient(#10133355 42%, transparent 72%);
   }
 }

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Button from "./button";
 import gsap from "gsap";
+import { POINTER_MOTION } from "./sky-pointer";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -15,7 +16,8 @@ export default function Hero() {
   const cardInnerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
       // 1. Entry Reveal Animations
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
@@ -58,75 +60,51 @@ export default function Hero() {
           repeat: -1,
         }
       );
+    });
 
-      // 3. Mouse-move Parallax & 3D Tilt Effect
-      const handleMouseMove = (e: MouseEvent) => {
-        if (!cardWrapperRef.current || !cardInnerRef.current) return;
-        
-        const { clientX, clientY } = e;
-        const { innerWidth, innerHeight } = window;
+    // Keep tilt independent of the entry and floating transforms.
+    media.add(POINTER_MOTION, () => {
+      const hero = sectionRef.current;
+      const card = cardInnerRef.current;
+      if (!hero || !card) return;
 
-        // Calculate normalized offset from center (-0.5 to 0.5)
-        const xPercent = (clientX / innerWidth) - 0.5;
-        const yPercent = (clientY / innerHeight) - 0.5;
+      const options = { duration: 0.8, ease: "power2.out" };
+      const x = gsap.quickTo(card, "x", options);
+      const y = gsap.quickTo(card, "y", options);
+      const tiltX = gsap.quickTo(card, "rotationX", options);
+      const tiltY = gsap.quickTo(card, "rotationY", options);
 
-        // Parallax position offset (wrapper translation)
-        gsap.to(cardWrapperRef.current, {
-          x: xPercent * 5,
-          y: yPercent * 5,
-          duration: 0.8,
-          ease: "power2.out",
-        });
-
-        // 3D Tilt (inner card rotation)
-        gsap.to(cardInnerRef.current, {
-          rotationY: xPercent * 3,
-          rotationX: -yPercent * 3,
-          duration: 0.8,
-          ease: "power2.out",
-        });
-      };
-
-      const handleMouseLeave = () => {
-        if (!cardWrapperRef.current || !cardInnerRef.current) return;
-
-        // Reset positions
-        gsap.to(cardWrapperRef.current, {
-          x: 0,
-          y: 0,
-          duration: 1.2,
-          ease: "power3.out",
-        });
-
-        gsap.to(cardInnerRef.current, {
-          rotationY: 0,
-          rotationX: 0,
-          duration: 1.2,
-          ease: "power3.out",
-        });
-      };
-
-      // Desktop/Mouse only check
-      const mediaQuery = window.matchMedia("(hover: hover)");
-      if (mediaQuery.matches) {
-        window.addEventListener("mousemove", handleMouseMove);
-        // Track mouse leaving the section to snap elements back to center
-        sectionRef.current?.addEventListener("mouseleave", handleMouseLeave);
+      function pose(dx: number, dy: number) {
+        x(dx * 5);
+        y(dy * 5);
+        tiltX(-dy * 3);
+        tiltY(dx * 3);
       }
 
-      return () => {
-        window.removeEventListener("mousemove", handleMouseMove);
-        sectionRef.current?.removeEventListener("mouseleave", handleMouseLeave);
-      };
-    }, sectionRef);
+      function move(event: PointerEvent) {
+        if (event.pointerType !== "mouse") return;
+        pose(event.clientX / window.innerWidth - 0.5, event.clientY / window.innerHeight - 0.5);
+      }
 
-    return () => ctx.revert();
+      const reset = () => pose(0, 0);
+      hero.addEventListener("pointermove", move);
+      hero.addEventListener("pointerleave", reset);
+      window.addEventListener("blur", reset);
+      return () => {
+        hero.removeEventListener("pointermove", move);
+        hero.removeEventListener("pointerleave", reset);
+        window.removeEventListener("blur", reset);
+      };
+    });
+
+    return () => media.revert();
   }, []);
 
   return (
     <section 
+      id="home"
       ref={sectionRef}
-      className="relative w-full min-h-screen flex items-center px-6 sm:px-12 lg:px-24 overflow-hidden font-sans"
+      className="relative w-full min-h-screen md:py-22 flex items-center px-6 sm:px-12 lg:px-24 overflow-hidden font-sans"
     >
       {/* Background Decor handled by Controller */}
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 lg:gap-20 xl:gap-24 items-center relative z-2">
@@ -174,19 +152,13 @@ export default function Hero() {
                 ref={cardInnerRef} 
                 className="relative w-full h-full rounded-[32px] card overflow-hidden shadow-2xl transition-shadow duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] flex items-end justify-center"
               >
-                {/* Subtle gradient pattern / texture inside the card background */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 opacity-70" />
-                {/* Glowing accent circle inside the card */}
-                <div className="absolute top-[40%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-                {/* Inner decorative border line */}
-                <div className="absolute inset-[8px] rounded-[24px] border border-dashed border-white/10 pointer-events-none" />
-
-                {/* Portrait Cutout Image placed inside the card container */}
-                <Image 
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_36%,#ffbb8545,transparent_58%),linear-gradient(135deg,#1c213754,#10192e91)]" />
+                <Image
                   src="/portrait_cutout.png"
                   alt="Kabil Shrestha"
                   fill
-                  className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)] z-10"
+                  unoptimized
+                  className="object-contain object-bottom drop-shadow-[0_12px_24px_rgba(6,9,29,0.3)]"
                   priority
                 />
               </div>
