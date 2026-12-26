@@ -28,12 +28,12 @@ export default function Moon() {
   const sweep = phase.illumination > 0.5 ? 1 : 0;
   return (
     <svg className="moon" viewBox="0 0 100 100" style={{
-      boxShadow: `0 0 40px rgb(172 205 255 / ${phase.illumination * 0.5})`,
+      boxShadow: `0 0 12px rgb(224 239 255 / ${phase.illumination * 0.55}), 0 0 44px rgb(172 205 255 / ${phase.illumination * 0.78})`,
     }}>
       <defs>
         <radialGradient id="moon-light" cx="40%" cy="35%" r="65%">
-          <stop stopColor="#fffef4" />
-          <stop offset="1" stopColor="#c2d6fa" />
+          <stop stopColor="#ffffff" />
+          <stop offset="1" stopColor="#e1edff" />
         </radialGradient>
       </defs>
       <circle cx="50" cy="50" r="50" fill="#283865" />

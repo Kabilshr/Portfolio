@@ -125,6 +125,14 @@ body {
 }
 
 @media (width < 48rem), (pointer: coarse) and (height < 32rem) {
+  #projects {
+    padding-top: 1.5rem;
+  }
+
+  .hero-portrait {
+    display: none;
+  }
+
   .site-nav {
     top: auto;
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
@@ -132,6 +140,27 @@ body {
 
   #contact {
     padding-bottom: max(30svh, 6.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (pointer: coarse) and (height < 32rem) and (orientation: landscape) {
+  #home {
+    padding-block: 1.25rem 6rem;
+  }
+
+  .hero-copy {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    gap: 1rem;
+  }
+
+  .hero-copy > * {
+    margin-bottom: 0;
+    padding-top: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.75rem;
   }
 }
 
@@ -148,4 +177,28 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-float {
+    animation: float-portrait 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float-portrait {
+  from { transform: translateY(2px); }
+  to { transform: translateY(-2px); }
+}
+
+/* Avoid sampling the moving sky through every full-width panel on phones. */
+@media (width < 48rem), (pointer: coarse) and (height < 32rem) {
+  :is(#projects, #journey, #about, #contact) .card {
+    backdrop-filter: none;
+    background-color: rgb(10 18 40 / 60%);
+  }
+
+  .nav-glass {
+    backdrop-filter: blur(8px);
+    background-color: rgb(10 18 40 / 72%);
+  }
 }
