@@ -89,9 +89,9 @@ export default function ThemeController() {
         <div className="stars-far" />
         <div className="stars-near" />
       </div>
-      <div className="sun-orbit"><div className="sun" /></div>
       <div className="moon-orbit"><Moon /></div>
       <div className="overcast"><div className="overcast-night" /></div>
+      <div className="sun-orbit"><div className="sun" /></div>
       <div className="cloud-bank"><div className="clouds" /></div>
       <div className="peaks" />
       <div className="cloud-bank"><div className="mist" /></div>
