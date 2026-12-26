@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useReveal } from "./use-reveal";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,8 +13,11 @@ export default function About() {
   const portraitRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
+  useReveal(contentRef, "about");
+
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia();
+    media.add("(min-width: 64rem) and (prefers-reduced-motion: no-preference)", () => {
       // Parallax effect for portrait
       gsap.to(portraitRef.current, {
         y: -50,
@@ -26,25 +30,8 @@ export default function About() {
         },
       });
 
-      // Reveal animation for content
-      gsap.fromTo(
-        contentRef.current,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.2,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: contentRef.current,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
+    });
+    return () => media.revert();
   }, []);
 
   return (
@@ -91,7 +78,7 @@ export default function About() {
 
           <div 
             ref={contentRef}
-            className="card p-8 sm:p-10 rounded-3xl shadow-2xl lg:max-w-[600px] h-full flex flex-col justify-center transition-all"
+            className="card p-8 sm:p-10 rounded-3xl shadow-2xl lg:max-w-[600px] h-full flex flex-col justify-center transition-colors"
           >
             <div className="space-y-6 leading-relaxed text-base sm:text-lg font-light transition-colors text-muted">
               <p>

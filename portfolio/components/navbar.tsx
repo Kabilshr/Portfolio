@@ -32,9 +32,15 @@ export default function Navbar() {
     const sections = links.map(({ id }) => document.getElementById(id)!);
     let starts: number[] = [];
 
+    let active = "home";
     function update() {
-      const index = starts.findLastIndex(start => window.scrollY >= start);
-      setCurrent(links[Math.max(0, index)].id);
+      const scroll = window.scrollY;
+      const index = starts.findLastIndex(start => scroll >= start);
+      const next = links[Math.max(0, index)].id;
+      if (active !== next) {
+        active = next;
+        setCurrent(next);
+      }
     }
 
     function measure() {

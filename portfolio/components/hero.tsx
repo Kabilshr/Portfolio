@@ -12,7 +12,6 @@ export default function Hero() {
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const buttonsRef = useRef<HTMLDivElement>(null);
   const cardWrapperRef = useRef<HTMLDivElement>(null);
-  const cardFloatRef = useRef<HTMLDivElement>(null);
   const cardInnerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,19 +45,6 @@ export default function Hero() {
         { opacity: 0, y: 15 },
         { opacity: 1, y: 0, duration: 0.8 },
         "-=0.8"
-      );
-
-      // 2. Ambient floating movement (yoyo vertical bobbing)
-      gsap.fromTo(
-        cardFloatRef.current,
-        { y: 2 },
-        {
-          y: -2,
-          duration: 5.0,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-        }
       );
     });
 
@@ -104,16 +90,16 @@ export default function Hero() {
     <section 
       id="home"
       ref={sectionRef}
-      className="relative w-full min-h-screen md:py-22 flex items-center px-6 sm:px-12 lg:px-24 overflow-hidden font-sans"
+      className="relative w-full min-h-screen max-sm:min-h-svh max-sm:pb-24 md:py-22 flex items-center px-6 sm:px-12 lg:px-24 overflow-hidden font-sans"
     >
       {/* Background Decor handled by Controller */}
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 lg:gap-20 xl:gap-24 items-center relative z-2">
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 md:gap-16 lg:gap-20 xl:gap-24 items-center relative z-2">
         
         {/* Left Content Block */}
-        <div className="md:col-span-7 flex flex-col justify-center space-y-10 mt-24 md:mt-0">
+        <div className="md:col-span-7 flex flex-col justify-center space-y-7 sm:space-y-10 mt-12 sm:mt-24 md:mt-0">
           <h1 
             ref={titleRef} 
-            className="text-6xl sm:text-7xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-black tracking-tighter leading-[0.85] uppercase transition-colors text-primary"
+            className="text-[min(15.5vw,3.75rem)] sm:text-7xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-black tracking-tighter leading-[0.85] uppercase transition-colors text-primary"
           >
             Kabil <br />
             <span className="opacity-90">Shrestha</span>
@@ -127,7 +113,7 @@ export default function Hero() {
             Artificial Intelligence Student • Full-Stack Developer • Tech-Lead Islington Webdev Community 
           </p>
 
-          <div ref={buttonsRef} className="flex flex-wrap gap-5 pt-4">
+          <div ref={buttonsRef} className="flex flex-wrap gap-5 max-[380px]:gap-3 max-[380px]:[&>a]:px-6 pt-4">
             <Button variant="primary" href="#projects">
               View Work
             </Button>
@@ -142,11 +128,11 @@ export default function Hero() {
           {/* Card Wrapper for Parallax Shift */}
           <div 
             ref={cardWrapperRef} 
-            className="relative w-full max-w-[280px] sm:max-w-[340px] md:max-w-[280px] lg:max-w-[360px] xl:max-w-[420px] aspect-[10/14] flex items-center justify-center"
+            className="relative w-full max-w-[clamp(14rem,30svh,17.5rem)] sm:max-w-[340px] md:max-w-[280px] lg:max-w-[360px] xl:max-w-[420px] aspect-[10/14] flex items-center justify-center"
             style={{ perspective: "1000px" }}
           >
             {/* Floating Wrapper for Auto-Bobbing */}
-            <div ref={cardFloatRef} className="w-full h-full flex items-center justify-center">
+            <div className="portrait-float w-full h-full flex items-center justify-center">
               {/* Inner Card for 3D Tilt */}
               <div 
                 ref={cardInnerRef} 
@@ -157,7 +143,8 @@ export default function Hero() {
                   src="/portrait_cutout.png"
                   alt="Kabil Shrestha"
                   fill
-                  unoptimized
+                  sizes="(max-width: 639px) 280px, 420px"
+                  quality={92}
                   className="object-contain object-bottom drop-shadow-[0_12px_24px_rgba(6,9,29,0.3)]"
                   priority
                 />

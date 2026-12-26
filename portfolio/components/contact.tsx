@@ -2,10 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useReveal } from "./use-reveal";
 
 interface ContactNode {
   label: string;
@@ -105,48 +102,7 @@ function SkylineInfo() {
 
 export default function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const nodesRef = useRef<(HTMLAnchorElement | null)[]>([]);
-  const linesRef = useRef<(SVGLineElement | null)[]>([]);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Reveal nodes sequentially
-      gsap.fromTo(
-        nodesRef.current,
-        { opacity: 0, scale: 0.8, y: 20 },
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.2,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-
-      // Draw connecting lines
-      gsap.fromTo(
-        linesRef.current,
-        { strokeDasharray: 100, strokeDashoffset: 100 },
-        {
-          strokeDashoffset: 0,
-          duration: 1.5,
-          delay: 0.5,
-          ease: "power2.inOut",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  useReveal(sectionRef, "contact");
 
   return (
     <section 
@@ -173,14 +129,13 @@ export default function Contact() {
 
           <div className="absolute sm:hidden top-24 bottom-24 left-1/2 -translate-x-1/2 w-px transition-colors z-0" style={{ backgroundColor: 'var(--card-border)' }} />
 
-          {contactLinks.map((node, index) => (
+          {contactLinks.map((node) => (
             <Link
               key={node.label}
               href={node.href}
               target="_blank"
               rel="noopener noreferrer"
-              ref={(el) => { if (el) nodesRef.current[index] = el; }}
-              className="card group relative z-10 w-32 h-32 flex flex-col items-center justify-center rounded-full transition-all duration-500 hover:-translate-y-2 shrink-0 backdrop-blur-xl"
+              className="card group relative z-10 w-32 h-32 flex flex-col items-center justify-center rounded-full transition-[translate,box-shadow] duration-500 hover:-translate-y-2 shrink-0 backdrop-blur-xl"
             >
               <div className="absolute inset-0 rounded-full bg-blue-500/0 group-hover:bg-blue-500/5 transition-all duration-500" />
               

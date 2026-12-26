@@ -75,6 +75,12 @@
   opacity: calc(var(--cover) * var(--cover) * 0.96);
 }
 
+.overcast-night {
+  height: 100%;
+  background: #101831;
+  opacity: 0;
+}
+
 .sky[data-fog] .hills, .sky[data-fog] .peaks {
   opacity: 0.38;
 }
@@ -117,6 +123,7 @@
 }
 
 .sky .peaks {
+  --travel: -8%;
   height: 35.5%;
   background-image: url(/himalaya.webp);
 }
@@ -127,11 +134,13 @@
 }
 
 .sky .hills {
+  --travel: -20%;
   bottom: -9.25%;
   background-image: url(/valley.webp);
 }
 
 .sky .foothills {
+  --travel: -38%;
   bottom: -15%;
   background-image: url(/foothills.webp);
 }
@@ -143,6 +152,7 @@
 }
 
 .sky .valley {
+  --travel: -55%;
   /* This layer travels 55% of its height, matching the foreground hills. */
   inset: auto 0 -14.3%;
   height: 26%;
@@ -292,8 +302,27 @@
 }
 
 @media (width < 40rem) {
+  .clouds, .mist {
+    min-width: 0;
+    left: 0;
+    right: 0;
+    background-size: 62rem 100%;
+    background-position: -64px top;
+  }
+
+  .valley-day {
+    background-image: url(/kathmandu-day-mobile.webp);
+  }
+
+  .valley-lights {
+    background-image: url(/kathmandu-mobile.webp);
+  }
+
+  /* Crop the same part of the wide panorama before compositing each layer. */
   .sky :is(.peaks, .hills, .foothills) {
-    left: 64%;
+    min-width: 0;
+    background-size: 54rem 100%;
+    background-position: calc(64% + 7.56rem) top;
   }
 
   .sky .peaks {
@@ -307,4 +336,18 @@
   .intro-shade {
     background: linear-gradient(#10133355 42%, transparent 72%);
   }
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sky :is(.peaks, .hills, .foothills, .valley) {
+      animation: rise-over-valley linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes rise-over-valley {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--travel)); }
 }
