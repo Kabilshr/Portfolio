@@ -94,7 +94,7 @@ export default function Hero() {
     <section 
       id="home"
       ref={sectionRef}
-      className="relative w-full min-h-screen max-md:min-h-svh max-md:pb-[max(6rem,20svh)] md:py-22 flex items-center px-6 sm:px-12 lg:px-24 overflow-hidden font-sans"
+      className="relative w-full min-h-screen max-md:min-h-[95svh] max-md:pb-[max(5rem,15svh)] md:py-22 flex items-center px-6 sm:px-12 lg:px-24 overflow-hidden font-sans"
     >
       {/* Background Decor handled by Controller */}
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 md:gap-16 lg:gap-20 xl:gap-24 items-center relative z-2">

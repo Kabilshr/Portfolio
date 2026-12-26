@@ -125,6 +125,10 @@ body {
 }
 
 @media (width < 48rem), (pointer: coarse) and (height < 32rem) {
+  #projects {
+    padding-top: 1.5rem;
+  }
+
   .hero-portrait {
     display: none;
   }
