@@ -57,9 +57,9 @@ export function skyOrbits(sky: HTMLElement) {
   function render(progress: number, scroll: number) {
     const t = Math.min(1, progress / 0.79);
     const rise = Math.max(0, (progress - 0.74) / 0.26);
-    const inset = Math.max(sunRadius + 6, width * 0.032);
+    const inset = Math.max(sunRadius + 8, width * 0.032);
     // A parabola with a fixed sunrise and sunset, clearing the top navigation.
-    const dawn = Math.sqrt(Math.max(0, height * 0.69 - sunTop));
+    const dawn = Math.sqrt(Math.max(0, height * 0.67 - sunTop));
     const dusk = Math.sqrt(Math.max(0, height * 0.86 - sunTop));
     place(sun, sunRadius, inset + (width - 2 * inset) * t, sunTop + (dawn * (1 - t) - dusk * t) ** 2, scroll);
     place(moon, moonRadius, width * (0.07 + 0.8 * rise),

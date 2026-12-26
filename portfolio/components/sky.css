@@ -75,14 +75,20 @@
   opacity: calc(var(--cover) * var(--cover) * 0.96);
 }
 
+.overcast-night {
+  height: 100%;
+  background: #101831;
+  opacity: 0;
+}
+
 .sky[data-fog] .hills, .sky[data-fog] .peaks {
   opacity: 0.38;
 }
 
 .sky .sun-orbit, .sky .moon-orbit {
   inset: 0 auto auto 0;
-  width: clamp(2.75rem, 5.25vw, 4.5rem);
-  transform: translate(calc(50% + 6px), 69vh);
+  width: clamp(3.5rem, 6.5vw, 5.5rem);
+  transform: translate(calc(50% + 8px), 67vh);
 }
 
 .sky .moon-orbit {
@@ -98,8 +104,14 @@
 }
 
 .sun {
-  background: linear-gradient(#fffde3, #ffc354);
-  box-shadow: 0 0 10px #ffe697, 0 0 52px 9px #ffab38ae, 0 0 135px 30px #ff99394a;
+  /* Let the sun show through overcast skies without brightening the whole scene. */
+  opacity: calc(1 - 0.42 * var(--cover) * var(--cover));
+  background: radial-gradient(circle at 50% 42%, #fff 28%, #fff5a1 49%, #ffb52e 72%);
+  box-shadow: 0 0 0 1px #fff9cf, 0 0 16px 4px #ffb31a, 0 0 64px 14px #ff9023bf;
+}
+
+.sky:is([data-rain], [data-fog]) .sun {
+  opacity: 0.22;
 }
 
 .moon {
@@ -117,6 +129,7 @@
 }
 
 .sky .peaks {
+  --travel: -8%;
   height: 35.5%;
   background-image: url(/himalaya.webp);
 }
@@ -127,11 +140,13 @@
 }
 
 .sky .hills {
+  --travel: -20%;
   bottom: -9.25%;
   background-image: url(/valley.webp);
 }
 
 .sky .foothills {
+  --travel: -38%;
   bottom: -15%;
   background-image: url(/foothills.webp);
 }
@@ -143,6 +158,7 @@
 }
 
 .sky .valley {
+  --travel: -55%;
   /* This layer travels 55% of its height, matching the foreground hills. */
   inset: auto 0 -14.3%;
   height: 26%;
@@ -292,8 +308,27 @@
 }
 
 @media (width < 40rem) {
+  .clouds, .mist {
+    min-width: 0;
+    left: 0;
+    right: 0;
+    background-size: 62rem 100%;
+    background-position: -64px top;
+  }
+
+  .valley-day {
+    background-image: url(/kathmandu-day-mobile.webp);
+  }
+
+  .valley-lights {
+    background-image: url(/kathmandu-mobile.webp);
+  }
+
+  /* Crop the same part of the wide panorama before compositing each layer. */
   .sky :is(.peaks, .hills, .foothills) {
-    left: 64%;
+    min-width: 0;
+    background-size: 54rem 100%;
+    background-position: calc(64% + 7.56rem) top;
   }
 
   .sky .peaks {
@@ -307,4 +342,18 @@
   .intro-shade {
     background: linear-gradient(#10133355 42%, transparent 72%);
   }
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sky :is(.peaks, .hills, .foothills, .valley) {
+      animation: rise-over-valley linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes rise-over-valley {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--travel)); }
 }

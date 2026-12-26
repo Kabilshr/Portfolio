@@ -10,6 +10,8 @@ import { watchWeather } from "./sky-weather";
 import "./sky.css";
 
 gsap.registerPlugin(ScrollTrigger);
+// A collapsing mobile address bar should not rebuild every scroll trigger.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function ThemeController() {
   const sky = useRef<HTMLDivElement>(null);
@@ -37,7 +39,7 @@ export default function ThemeController() {
         .to(".golden", { opacity: 1, duration: 0.22 }, 0.32)
         .to(".sunset", { opacity: 1, duration: 0.18 }, 0.54)
         .to(".night, .mountain-shadow", { opacity: 1, duration: 0.22 }, 0.78)
-        .to(".overcast", { backgroundColor: "#101831", duration: 0.26 }, 0.74)
+        .to(".overcast-night", { opacity: 1, duration: 0.26 }, 0.74)
         .to(".cloud-bank", { opacity: 0.42, duration: 0.28 }, 0.67)
         .to(".stars", { opacity: 1, duration: 0.23 }, 0.73)
         .to(".valley", { opacity: 1, duration: 0.16 }, 0.14)
@@ -46,13 +48,19 @@ export default function ThemeController() {
         .set(".fireflies", { display: "block" }, 0.7)
         .to(".fireflies", { opacity: 1, duration: 0.19 }, 0.7)
         .fromTo(".fireflies", { yPercent: 28 }, { yPercent: 0, duration: 0.3 }, 0.7)
-        .to(".peaks", { yPercent: -8, duration: 1 }, 0)
-        .to(".hills", { yPercent: -20, duration: 1 }, 0)
-        .to(".foothills", { yPercent: -38, duration: 1 }, 0)
-        .to(".valley", { yPercent: -55, duration: 1 }, 0)
         .to(".intro-shade", { opacity: 0, duration: 0.12 }, 0.04)
         .to(".sky-shade", { opacity: 1, duration: 0.16 }, 0)
         .to(".sky-shade", { opacity: 0.35, duration: 0.22 }, 0.78);
+
+      // Let the browser move the landscape in sync with touch scrolling.
+      // Older browsers share the same travel distances via ScrollTrigger.
+      if (!CSS.supports("animation-timeline: scroll(root block)")) {
+        const terrain = sky.current!.querySelectorAll<HTMLElement>(".peaks, .hills, .foothills, .valley");
+        for (const layer of terrain) {
+          const travel = getComputedStyle(layer).getPropertyValue("--travel");
+          day.to(layer, { yPercent: parseFloat(travel), duration: 1 }, 0);
+        }
+      }
 
       // Text can finish reflowing after ScrollTrigger's window resize pass.
       const page = document.querySelector(".page-content");
@@ -81,9 +89,9 @@ export default function ThemeController() {
         <div className="stars-far" />
         <div className="stars-near" />
       </div>
-      <div className="sun-orbit"><div className="sun" /></div>
       <div className="moon-orbit"><Moon /></div>
-      <div className="overcast" />
+      <div className="overcast"><div className="overcast-night" /></div>
+      <div className="sun-orbit"><div className="sun" /></div>
       <div className="cloud-bank"><div className="clouds" /></div>
       <div className="peaks" />
       <div className="cloud-bank"><div className="mist" /></div>

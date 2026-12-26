@@ -1,11 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useRef } from "react";
+import { useReveal } from "./use-reveal";
 
 export interface ProjectCardProps {
   title: string;
@@ -27,41 +24,16 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cardRef.current,
-        { 
-          opacity: 0, 
-          y: 40,
-          scale: 0.98,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: cardRef.current,
-            start: "top 95%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-    });
-
-    return () => ctx.revert();
-  }, []);
+  useReveal(cardRef, "project");
 
   return (
     <div 
       ref={cardRef}
-      className={`card group relative flex flex-col p-8 rounded-[24px] transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl min-h-[260px] max-w-[560px] opacity-0 ${className}`}
+      className={`card group relative flex flex-col p-8 rounded-[24px] transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-2xl min-h-[260px] max-w-[560px] ${className}`}
     >
       {/* Status Badge */}
       {status && (
-        <div className="absolute top-6 right-8 px-3 py-1 rounded-full bg-current/10 border border-current/10">
+        <div className="absolute top-6 right-8 max-[380px]:static max-[380px]:mb-3 max-[380px]:self-start px-3 py-1 rounded-full bg-current/10 border border-current/10">
           <span className="text-[10px] font-bold uppercase tracking-widest opacity-70">
             {status}
           </span>
