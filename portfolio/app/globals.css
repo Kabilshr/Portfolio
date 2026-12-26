@@ -125,6 +125,10 @@ body {
 }
 
 @media (width < 48rem), (pointer: coarse) and (height < 32rem) {
+  .hero-portrait {
+    display: none;
+  }
+
   .site-nav {
     top: auto;
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
@@ -132,6 +136,27 @@ body {
 
   #contact {
     padding-bottom: max(30svh, 6.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (pointer: coarse) and (height < 32rem) and (orientation: landscape) {
+  #home {
+    padding-block: 1.25rem 6rem;
+  }
+
+  .hero-copy {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    gap: 1rem;
+  }
+
+  .hero-copy > * {
+    margin-bottom: 0;
+    padding-top: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.75rem;
   }
 }
 

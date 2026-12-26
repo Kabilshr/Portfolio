@@ -104,8 +104,8 @@
 }
 
 .sun {
-  background: linear-gradient(#fffde3, #ffc354);
-  box-shadow: 0 0 10px #ffe697, 0 0 52px 9px #ffab38ae, 0 0 135px 30px #ff99394a;
+  background: linear-gradient(#fff 30%, #fffad5 66%, #ffda70);
+  box-shadow: 0 0 12px 2px #fff2af, 0 0 52px 12px #ffc357dc, 0 0 135px 30px #ff9d4266;
 }
 
 .moon {
