@@ -28,7 +28,7 @@ const experiences: Experience[] = [
   {
     title: "Tech Lead",
     organization: "Islington Webdev Community",
-    dates: "Jan 2025 – Present",
+    dates: "Jan 2026 – Present",
     description: "Supporting student developers, guiding technical discussions, and helping coordinate development initiatives within the community.",
     badge: "Leadership",
     nodeColor: "#60A5FA", // Soft blue
@@ -128,11 +128,11 @@ export default function Journey() {
                   </div>
                 </div>
 
-                {/* Empty Side (Desktop Only) / Date and Organization placeholder */}
-                <div className="hidden sm:flex sm:w-[42%] px-12 flex-col justify-center">
+                {/* Desktop date and organization */}
+                <div className="hidden sm:flex sm:w-[42%] sm:px-4 lg:px-12 flex-col justify-center">
                    <div className={`space-y-1 ${index % 2 === 0 ? "text-right" : "text-left"}`}>
-                      <p className="text-xs font-bold uppercase tracking-[0.2em] transition-colors text-muted opacity-40">{exp.dates}</p>
-                      <h4 className="text-sm font-semibold uppercase tracking-wider transition-colors text-primary opacity-20">{exp.organization}</h4>
+                      <p className="text-sm lg:text-base font-semibold tabular-nums text-primary">{exp.dates}</p>
+                      <h4 className="text-base lg:text-lg font-bold leading-snug text-primary">{exp.organization}</h4>
                    </div>
                 </div>
               </div>
@@ -156,12 +156,12 @@ function ExperienceContent({ exp }: { exp: Experience }) {
             {exp.badge}
           </span>
         )}
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] transition-colors opacity-60">{exp.dates}</p>
+        <p className="text-sm font-semibold tabular-nums text-primary">{exp.dates}</p>
       </div>
       
       <div className="space-y-1">
         <h3 className="text-xl sm:text-2xl font-bold tracking-tight leading-tight transition-colors text-primary">{exp.title}</h3>
-        <h4 className="text-base font-medium transition-colors">{exp.organization}</h4>
+        <h4 className="text-base font-semibold leading-snug text-primary">{exp.organization}</h4>
       </div>
 
       <p className="leading-relaxed text-sm sm:text-[15px] max-w-xl transition-colors opacity-80">
